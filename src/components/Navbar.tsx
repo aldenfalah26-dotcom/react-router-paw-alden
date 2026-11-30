@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { useFavorites } from '../context/FavoritesContext'
 
 export function Navbar() {
   // Local state: mengatur buka/tutup menu navigasi di layar HP
   const [menuOpen, setMenuOpen] = useState<boolean>(false)
+  // Global state: membaca jumlah produk favorit dari Context API
+  const { favorites } = useFavorites()
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -38,7 +41,7 @@ export function Navbar() {
             </li>
             <li>
               <NavLink to="/favorit" onClick={closeMenu}>
-                Favorit
+                Favorit <span className="nav-badge">{favorites.length}</span>
               </NavLink>
             </li>
             <li>
