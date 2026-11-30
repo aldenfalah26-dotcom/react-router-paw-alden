@@ -1,4 +1,5 @@
 import { useProducts } from '../hooks/useProducts'
+import { useFavorites } from '../context/FavoritesContext'
 import { SearchBar } from '../components/SearchBar'
 import { CategoryFilter } from '../components/CategoryFilter'
 import { SortSelect } from '../components/SortSelect'
@@ -28,6 +29,8 @@ export function ProductList() {
     setPage,
     resetFilters,
   } = useProducts()
+
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   const hasActiveFilters =
     query.trim() !== '' || selectedCategory !== 'all' || sortBy !== 'default'
@@ -81,7 +84,12 @@ export function ProductList() {
             <>
               <div className="product-grid">
                 {products.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    isFavorite={isFavorite(product.id)}
+                    onToggleFavorite={toggleFavorite}
+                  />
                 ))}
               </div>
 

@@ -1,11 +1,13 @@
 import { Link } from 'react-router'
 import { useProducts } from '../hooks/useProducts'
+import { useFavorites } from '../context/FavoritesContext'
 import { ProductCard } from '../components/ProductCard'
 import { Loading } from '../components/Loading'
 import { ErrorMessage } from '../components/ErrorMessage'
 
 export function Home() {
   const { featuredProducts, loading, error, refetch } = useProducts()
+  const { isFavorite, toggleFavorite } = useFavorites()
 
   return (
     <div>
@@ -72,7 +74,12 @@ export function Home() {
           <>
             <div className="product-grid">
               {featuredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isFavorite={isFavorite(product.id)}
+                  onToggleFavorite={toggleFavorite}
+                />
               ))}
             </div>
             <div style={{ marginTop: '22px' }}>
