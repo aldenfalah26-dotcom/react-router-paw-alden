@@ -1,6 +1,12 @@
 import { Link } from 'react-router'
+import { useProducts } from '../hooks/useProducts'
+import { ProductCard } from '../components/ProductCard'
+import { Loading } from '../components/Loading'
+import { ErrorMessage } from '../components/ErrorMessage'
 
 export function Home() {
+  const { featuredProducts, loading, error, refetch } = useProducts()
+
   return (
     <div>
       <section className="card hero-box">
@@ -50,6 +56,32 @@ export function Home() {
             otomatis di browser.
           </p>
         </article>
+      </section>
+
+      <section className="card section-card">
+        <div className="section-header">
+          <h2>Produk Unggulan</h2>
+          <p className="section-intro">
+            Cuplikan produk yang dimuat langsung dari DummyJSON Public API melalui custom hook.
+          </p>
+        </div>
+
+        {loading && <Loading message="Memuat produk unggulan..." />}
+        {error && <ErrorMessage message={error} onRetry={refetch} />}
+        {!loading && !error && (
+          <>
+            <div className="product-grid">
+              {featuredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+            <div style={{ marginTop: '22px' }}>
+              <Link to="/produk" className="button button-secondary">
+                Lihat Semua Produk &rarr;
+              </Link>
+            </div>
+          </>
+        )}
       </section>
     </div>
   )
